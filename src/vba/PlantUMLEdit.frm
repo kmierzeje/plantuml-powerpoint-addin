@@ -110,8 +110,8 @@ End Sub
 
 Private Sub KeepIndent()
     Dim SelPos As Integer: SelPos = Code.SelStart + Code.CurLine
-    Dim Pos As Integer: Pos = InStrRev(Code.Text, Chr(10), SelPos)
-    Dim Line As String: Line = Mid(Code.Text, Pos + 1, SelPos - Pos)
+    Dim pos As Integer: pos = InStrRev(Code.Text, Chr(10), SelPos)
+    Dim Line As String: Line = Mid(Code.Text, pos + 1, SelPos - pos)
     Dim Indent As String: Indent = Left(Line, Len(Line) - Len(LTrim(Line)))
     Code.SelText = Chr(13) & Indent
 End Sub
@@ -151,23 +151,23 @@ Private Sub ImportButton_Click()
 
         Dim Text As String
         Text = Utils.ReadUTF8File(.SelectedItems(1))
-        Dim Pos As Integer
+        Dim pos As Integer
         If Left(Text, 6) = "@start" Then
-            Pos = 1
+            pos = 1
         Else
-            Pos = InStr(Text, vbNewLine & "@start")
+            pos = InStr(Text, vbNewLine & "@start")
         End If
-        If Pos > 0 Then
-            Pos = InStr(Pos + 1, Text, vbNewLine) + Len(vbNewLine)
-            Text = Mid(Text, Pos)
+        If pos > 0 Then
+            pos = InStr(pos + 1, Text, vbNewLine) + Len(vbNewLine)
+            Text = Mid(Text, pos)
         End If
         
-        Pos = InStr(Text, vbNewLine & "@end")
-        If Pos > 1 Then
-            While Mid(Text, Pos - 1, 1) = "\"
-                Pos = InStr(Pos + 1, Text, vbNewLine & "@end")
+        pos = InStr(Text, vbNewLine & "@end")
+        If pos > 1 Then
+            While Mid(Text, pos - 1, 1) = "\"
+                pos = InStr(pos + 1, Text, vbNewLine & "@end")
             Wend
-            Text = Left(Text, Pos - 1)
+            Text = Left(Text, pos - 1)
         End If
         Code.Text = Text
         Code.SetFocus
@@ -200,8 +200,39 @@ Private Sub ServerComboBox_Change()
     SetupServerCombo
 End Sub
 
+Private Function BrowseForTheme() As String
+    On Error GoTo Finish
+    With Application.FileDialog(msoFileDialogOpen)
+        .AllowMultiSelect = False
+        .Title = "Path to puml-theme.puml"
+        .Filters.Clear
+        .Filters.Add "PlantUML Theme Files", "*.puml", 1
+        .InitialFileName = GetJarPath(False)
+        .Show
+        If .SelectedItems.Count = 0 Then
+            Exit Function
+        End If
+        Dim pos As Integer, path As String, name As String
+        path = .SelectedItems(1)
+        pos = InStrRev(path, "\")
+        name = Mid(path, pos)
+        path = Mid(path, 1, pos)
+        path = Replace(path, "\", "/")
+        
+        name = Mid(name, 1, InStrRev(name, ".") - 1)
+        name = Mid(name, InStrRev(name, "-") + 1)
+        
+        BrowseForTheme = name & " from " & path
+    End With
+Finish:
+End Function
+
 Private Sub ThemeCombo_Change()
-    Code_Change
+    If ThemeCombo.ListIndex = 1 Then
+        ThemeCombo.Text = BrowseForTheme
+    Else
+        Code_Change
+    End If
 End Sub
 
 Private Sub TypeCombo_Change()
@@ -273,6 +304,7 @@ Private Sub UserForm_Initialize()
     FormatCombo.AddItem "png"
     
     ThemeCombo.AddItem ""
+    ThemeCombo.AddItem "Browse for 'puml-theme.puml'..."
     ThemeCombo.AddItem "amiga"
     ThemeCombo.AddItem "aws-orange"
     ThemeCombo.AddItem "black-knight"
@@ -382,12 +414,12 @@ Function IndentCode(Indent As String) As Boolean
     SelectLines
     Dim Text As String: Text = Code.SelText
     
-    Dim Pos As Integer: Pos = 0
+    Dim pos As Integer: pos = 0
     Do
-        Text = Left(Text, Pos) & Indent & Mid(Text, Pos + 1)
+        Text = Left(Text, pos) & Indent & Mid(Text, pos + 1)
         IndentCode = True
-        Pos = InStr(Pos + Len(Indent), Text, Chr(13))
-    Loop While Pos > 0
+        pos = InStr(pos + Len(Indent), Text, Chr(13))
+    Loop While pos > 0
     
     Dim SelStart As Integer: SelStart = Code.SelStart
     Code.SelText = Text
@@ -395,10 +427,10 @@ Function IndentCode(Indent As String) As Boolean
     Code.SelLength = Len(Text)
 End Function
 
-Private Function CommonPrefixLen(ByRef text1 As String, Pos As Integer, text2 As String)
+Private Function CommonPrefixLen(ByRef text1 As String, pos As Integer, text2 As String)
     Dim i As Integer
     For i = 1 To Len(text2)
-        If Mid(text1, Pos, i) <> Left(text2, i) Then
+        If Mid(text1, pos, i) <> Left(text2, i) Then
             Exit For
         End If
     Next i
@@ -409,14 +441,14 @@ Private Sub Outdent(Indent As String)
     SelectLines
     Dim Text As String: Text = Code.SelText
     
-    Dim Pos As Integer: Pos = 0
+    Dim pos As Integer: pos = 0
     Do
-        Dim size As Integer: size = CommonPrefixLen(Text, Pos + 1, Indent)
+        Dim size As Integer: size = CommonPrefixLen(Text, pos + 1, Indent)
         If size > 0 Then
-            Text = Left(Text, Pos) & Mid(Text, Pos + size + 1)
+            Text = Left(Text, pos) & Mid(Text, pos + size + 1)
         End If
-        Pos = InStr(Pos + 1, Text, Chr(13))
-    Loop While Pos > 0
+        pos = InStr(pos + 1, Text, Chr(13))
+    Loop While pos > 0
     
     Dim SelStart As Integer: SelStart = Code.SelStart
     Code.SelText = Text
