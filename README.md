@@ -43,10 +43,12 @@ The add-in adds `PlantUML` group to `Insert Tab` with `Diagram` button inside:
 1. Open PowerPoint.
 2. Go to Developer tab and select `PowerPoint Add-ins`.
 
-  ![Add-ins ribbon](./images/PowerPoint-add-ins-ribbon.png)
+   ![Add-ins ribbon](./images/PowerPoint-add-ins-ribbon.png)
+
 3. In the popup window select `Add New...` and find `PlantUml.ppam`.
 
    ![Add-ins dialog](./images/PowerPoint-add-ins-dialog.png)
+
 4. In the Security Notice that will popup, select `Enable Macros`.
 
    ![Add-ins security notice](./images/PowerPoint-add-ins-security-notice.png)
