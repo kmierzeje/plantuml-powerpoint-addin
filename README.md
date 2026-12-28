@@ -6,44 +6,50 @@ This add-in allows to embed PlantUML diagrams in PowerPoint presentations.
 
 ## Usage
 
-The add-in adds `PlantUML` group to `Insert Tab` with `Insert Diagram` button inside:
+The add-in adds `PlantUML` group to `Insert Tab` with `Diagram` button inside:
 
-![obraz](https://user-images.githubusercontent.com/66111032/138903113-12cc1551-eb24-49d2-a6cd-16e7b01afddf.png)
+![Insert Diagram](./images/PlantUML-diagram-button.png)
 
 1. Click the button to insert a new Diagram. A window will popup:
 
-   ![image](https://user-images.githubusercontent.com/66111032/232824935-d4c97534-db0d-4233-9dc8-8e872b340a5c.png)
+   ![Edit Dialog](./images/PlantUML-edit-dialog.png)
 
 2. Edit your diagram.
-3. Your input is sent to https://www.plantuml.com for rendering. If you want to use different server, type the address in the `PlantUML Server` box. You can also use local `plantuml.jar` server to render your diagrams, just locate the jar file using `Browse for 'plantuml.jar'` option.
 
-   ![image](https://user-images.githubusercontent.com/66111032/232826162-c51b0607-b90b-412a-8843-65c969d14f28.png)
+   - Edit the diagram source in-place and see result on-the-fly.
+   - Select predefined theme or browse for local theme file.
+   - Change autofit mode to adapt diagram scale to shape size or shape size to diagram scale.
+   - Import or export diagram source.
+
+3. By default your input is sent to <https://www.plantuml.com> for rendering. If you want to use different server, type the address in the `PlantUML Server` box. The Add-in can also autostart local `plantuml.jar` server to render your diagrams, just locate the jar file using `Browse for 'plantuml.jar'` option.
+
+   ![PlantUML server](./images/PlantUML-server-box.png)
+
+   If this option fails due to security policy, run `java -jar plantuml.jar -picoweb` yourself and put `http://127.0.0.1:8080` in the box.
 
 4. Close the window after finished editing.
 5. If you want to update your diagram, open the context menu and select `Edit PlantUML`:
 
-   ![obraz](https://user-images.githubusercontent.com/66111032/138904193-a8c70b1b-b9e8-4f72-8b4d-1e46c42c3af1.png)
-   
+   ![Edit Menu](./images/PlantUML-edit-menu.png)
+
 6. The diagram editor window will popup again.
 
 ## Download
 
-[PlantUML PowerPoint Add-in 1.5](https://github.com/kmierzeje/plantuml-powerpoint-addin/releases/download/v1.5/PlantUml.ppam)
+[PlantUML PowerPoint Add-in 1.6](https://github.com/kmierzeje/plantuml-powerpoint-addin/releases/download/v1.6/PlantUml.ppam)
 
 ## Install
 
 1. Open PowerPoint.
 2. Go to Developer tab and select `PowerPoint Add-ins`.
 
-  ![obraz](https://user-images.githubusercontent.com/66111032/140281173-6eabfb09-08e0-43e4-bdec-d6393fdcc61b.png) 
-  
+  ![Add-ins ribbon](./images/PowerPoint-add-ins-ribbon.png)
 3. In the popup window select `Add New...` and find `PlantUml.ppam`.
-   
-   ![obraz](https://user-images.githubusercontent.com/66111032/140281729-5b81f02c-0ec2-4bc0-83b8-d75055f56ad9.png)
 
+   ![Add-ins dialog](./images/PowerPoint-add-ins-dialog.png)
 4. In the Security Notice that will popup, select `Enable Macros`.
-   
-   ![obraz](https://user-images.githubusercontent.com/66111032/140282360-c19c1580-3bb6-497d-a296-4e9ad274eea5.png)
+
+   ![Add-ins security notice](./images/PowerPoint-add-ins-security-notice.png)
 
 ## Development and Building
 
