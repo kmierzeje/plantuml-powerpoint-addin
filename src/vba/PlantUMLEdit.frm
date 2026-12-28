@@ -1,7 +1,7 @@
 VERSION 5.00
 Begin {C62A69F0-16DC-11CE-9E98-00AA00574A4F} PlantUMLEdit 
    Caption         =   "PlantUML"
-   ClientHeight    =   7665
+   ClientHeight    =   7695
    ClientLeft      =   120
    ClientTop       =   465
    ClientWidth     =   11415
@@ -202,6 +202,7 @@ End Sub
 
 Private Function BrowseForTheme() As String
     On Error GoTo Finish
+    BrowseForTheme = Target.Tags("theme")
     With Application.FileDialog(msoFileDialogOpen)
         .AllowMultiSelect = False
         .Title = "Path to puml-theme.puml"
