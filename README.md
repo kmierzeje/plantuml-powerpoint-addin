@@ -57,17 +57,17 @@ The add-in adds `PlantUML` group to `Insert Tab` with `Diagram` button inside:
 
 ### Prerequisites
 
-- [VBA Sync Tool](https://github.com/chelh/VBASync)
 - [Zip](http://infozip.sourceforge.net/Zip.html)
-
-### Building
-
-Run `build.bat path/to/target/PlantUml.ppam` in `src` directory.
 
 ### Development
 
 1. Run `build.bat path/to/target/PlantUml.pptm` in `src` directory.
 2. Open `path/to/target/PlantUml.pptm` with PowerPoint.
-3. Now you can use `View Code` button on `Developer` tab to develop the add-in code.
-4. In VBA Editor use `File/Export File...` menu to save updated files in `src/vba`. You can also run `VBA Sync Tool` GUI to export your changes.
-5. Don't forget to issue a Pull Request.
+3. Open VBA Editor.
+4. Use `File/Import file...` menu to load the files from `src/vba` one by one.
+5. Use  `File/Export File...` menu to save updated files in `src/vba`.
+6. Don't forget to issue a Pull Request.
+
+### Building
+
+In PowerPoint save the `PlantUml.pptm` as `PlantUml.ppam`.

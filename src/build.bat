@@ -11,4 +11,3 @@ pushd PlantUml\%EXT%
 %COMPRESS_CURDIR%
 popd
 rename "%TARGET%.zip" "%~nx1"
-"c:\Program Files (x86)\VBA Sync Tool\VBASync.exe" -p -a -r -f "%TARGET%" -d vba
